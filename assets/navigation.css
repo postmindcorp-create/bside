@@ -1,0 +1,62 @@
+/* Shared navigation: readable labels and generous controls without larger icons. */
+.site-header .wordmark{
+  padding:.12em .08em .12em 0;
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:visible;
+}
+.site-header .primary-nav a{letter-spacing:.035em}
+.music-layer{gap:0;padding:1px 6px 1px 2px}
+.music-layer__button{flex-basis:44px;width:44px;height:44px}
+
+/* Let the full letter shape remain visible after the entrance animation. */
+.intro .intro-mark{
+  padding:.16em .14em;
+  line-height:1.16;
+  white-space:nowrap;
+  overflow:visible;
+}
+.intro .intro-side{clip-path:none;animation-name:introWordReveal}
+@keyframes introWordReveal{
+  from{opacity:0;transform:translateX(.12em)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+@media(max-width:760px){
+  .site-header .primary-nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:stretch;
+    gap:clamp(.25rem,1.5vw,.625rem);
+  }
+  .site-header .primary-nav a{
+    flex:0 0 auto;
+    min-width:0;
+    min-height:44px;
+    padding:0 .125rem;
+    font-size:clamp(.8125rem,3.3vw,.875rem);
+    letter-spacing:.01em;
+  }
+  .site-header .primary-nav .nav-contact{padding:0 .125rem}
+  .music-layer{gap:0;padding:0 4px 0 0}
+  .music-layer__button{flex-basis:44px;width:44px;height:44px}
+}
+
+/* On the narrowest phones, keep the title readable beneath the four controls. */
+@media(max-width:360px){
+  .music-layer{
+    display:grid;
+    grid-template-columns:repeat(4,44px);
+    grid-template-rows:44px auto;
+    padding:0 2px;
+    border-radius:20px;
+  }
+  .music-layer__title{
+    grid-column:1/-1;
+    justify-self:stretch;
+    max-width:100%;
+    padding:0 8px 3px;
+    text-align:right;
+    line-height:1.4;
+  }
+}
