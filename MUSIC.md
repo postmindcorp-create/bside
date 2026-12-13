@@ -7,6 +7,14 @@
 - SIDE에서 곡을 누르면 상단 플레이어에서 재생됩니다.
 - 내부 페이지를 이동해도 재생은 이어집니다.
 - 음원은 선택하여 재생할 때 불러옵니다.
+- SIDE 목록은 EP별로 표시하며, 상단 이전·다음 및 자동 다음 곡은 전체 곡 순서를 따릅니다.
+
+## 수록 EP
+
+- EP1 『그냥해』: 그냥해 / 매주 / 목요일 / 아침
+- EP2 『달리기』: 일곱시 / 십분 / 저기까지 / 달리기
+
+웹 재생용 EP2 파일은 원본 WAV에서 만든 192kbps MP3입니다.
 
 ## 새 곡 추가
 
@@ -14,7 +22,17 @@
 2. `index.html`의 `id="musicCatalog"` JSON 블록 안 `tracks` 배열에 곡을 추가합니다.
 
 ```json
-{"id":"new-song","title":"새 곡 제목","src":"media/music/new-song.mp3","duration":210}
+{"id":"new-song","title":"새 곡 제목","src":"media/music/new-song.mp3","duration":210,"album":"ep2"}
 ```
 
 `id`는 다른 곡과 겹치지 않게 정합니다. `duration`은 초 단위이며 모르면 생략할 수 있습니다. 상단의 이전·다음 탐색과 SIDE 목록에는 같은 곡 목록이 반영됩니다.
+
+## 새 EP 추가
+
+`musicCatalog`의 `albums` 배열에 EP 정보를 추가하고, 수록곡의 `album`에 같은 `id`를 지정합니다.
+
+```json
+{"id":"ep3","label":"EP3","title":"다음 EP 제목"}
+```
+
+`tracks` 배열의 순서가 재생 순서입니다. `album`이 없거나 등록되지 않은 곡도 목록에서 재생할 수 있습니다.

@@ -1,0 +1,9 @@
+.music-album + .music-album{margin-top:2rem}
+.music-album__heading{display:flex;align-items:baseline;gap:.8rem;margin:0 0 .9rem}
+.music-album__label{font:500 .7rem/1.5 var(--mono);letter-spacing:.06em;color:var(--accent)}
+.music-album__title{margin:0;font-size:1.15rem;font-weight:500;line-height:var(--lh-title);color:var(--ink)}
+@media(max-width:760px){
+  .music-album + .music-album{margin-top:1.6rem}
+  .music-album__heading{gap:.65rem}
+  .music-album__title{font-size:1.05rem}
+}
