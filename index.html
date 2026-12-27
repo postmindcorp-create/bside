@@ -3,6 +3,15 @@
 <head>
 
 <meta charset="UTF-8">
+
+<!-- Google Tag Manager: one container for visitor and content-use statistics. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NHB6NCV3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="HFbgjRoaM8sPnIl1dUjlnxPXPxREBbViWV1rGYd2Ae0" />
 <meta name="naver-site-verification" content="10e692d8e557e51b132dcc51b64c1a544bf8cffa" />
@@ -922,7 +931,7 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
   </div>
 </section>
 </main>
-<footer class="site-footer"><div class="footer-inner"><span>© 2026 Junyoung Cha. All rights reserved.</span><nav class="footer-links" aria-label="소셜 링크"><a href="https://www.linkedin.com/in/jun-young-cha-701085176/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://brunch.co.kr/@postmind" target="_blank" rel="noopener noreferrer">Brunch</a><a href="https://www.instagram.com/chachacha0717/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/wnsdudck" target="_blank" rel="noopener noreferrer">Facebook</a></nav></div></footer>
+<footer class="site-footer"><div class="footer-inner"><span>© 2026 Junyoung Cha. All rights reserved.</span><nav class="footer-links" aria-label="푸터 링크"><a href="https://www.linkedin.com/in/jun-young-cha-701085176/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://brunch.co.kr/@postmind" target="_blank" rel="noopener noreferrer">Brunch</a><a href="https://www.instagram.com/chachacha0717/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/wnsdudck" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer" title="사이트 방문 및 콘텐츠 이용 통계 수집 안내">Google Analytics 방문 통계</a></nav></div></footer>
 <noscript><p style="padding:1rem var(--pad);background:var(--paper);color:var(--navy)">JavaScript가 꺼져 있어 전체 내용을 순서대로 표시합니다. 상단 메뉴로 원하는 내용에 이동할 수 있습니다.</p></noscript>
 <script>
 /* Single-file routing: URLs remain shareable and work on file:// and GitHub Pages. */
@@ -933,6 +942,7 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
   const aliases={top:'home',hero:'home',archive:'base',cw:'base',font:'side',projects:'side',perspective:'contact',cv:'base'};
   const legacyTargets={cw:'profile',cv:'profile'};
   let current='home';
+  let previousAnalyticsLocation='';
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
   function resolveHash(){
     let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{id='home'}
@@ -951,6 +961,20 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
     document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     const names={home:'B.Side — 차준영',bside:'B.SIDE · 브랜드와 관점 — B.Side',base:'BASE · 프로필과 전문성 — B.Side',side:'SIDE · 프로젝트와 경험 — B.Side',letter:'LETTER · 준비 중 — B.Side',contact:'CONTACT · 협업 — B.Side'};
     document.title=names[current];
+    /* Count resolved pages once; chapter links stay within the same page. */
+    if(initial||changed){
+      const pageUrl=new URL(location.href);
+      pageUrl.hash=current;
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({
+        event:'bside_page_view',
+        page_location:pageUrl.href,
+        page_title:document.title,
+        page_referrer:previousAnalyticsLocation||document.referrer,
+        page_name:current
+      });
+      previousAnalyticsLocation=pageUrl.href;
+    }
     document.querySelectorAll('.mobile-contents').forEach(d=>d.open=false);
     requestAnimationFrame(()=>{
       const page=document.getElementById(current);
@@ -1275,3 +1299,4 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
 <script src="assets/music-compact.js"></script>
 </body>
 </html>
+
