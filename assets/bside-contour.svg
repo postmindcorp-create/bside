@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 330 290" fill="none">
+<defs><path id="b" d="M30 226V24H101C148 24 175 41 175 75C175 101 157 118 124 121C165 124 187 141 187 171C187 208 157 226 108 226ZM57 48V110H101C132 110 148 98 148 78C148 57 132 48 101 48ZM57 133V202H109C142 202 160 192 160 168C160 144 141 133 108 133Z"/></defs>
+<use xlink:href="#b" transform="translate(8.0 24.0) rotate(-10.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.14"/>
+<use xlink:href="#b" transform="translate(11.7 23.2) rotate(-9.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.16"/>
+<use xlink:href="#b" transform="translate(15.4 22.4) rotate(-8.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.18"/>
+<use xlink:href="#b" transform="translate(19.0 21.5) rotate(-7.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.21"/>
+<use xlink:href="#b" transform="translate(22.7 20.7) rotate(-6.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.23"/>
+<use xlink:href="#b" transform="translate(26.4 19.9) rotate(-5.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.25"/>
+<use xlink:href="#b" transform="translate(30.1 19.1) rotate(-4.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.27"/>
+<use xlink:href="#b" transform="translate(33.8 18.3) rotate(-3.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.30"/>
+<use xlink:href="#b" transform="translate(37.5 17.5) rotate(-2.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.32"/>
+<use xlink:href="#b" transform="translate(41.1 16.6) rotate(-1.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.34"/>
+<use xlink:href="#b" transform="translate(44.8 15.8) rotate(0.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.36"/>
+<use xlink:href="#b" transform="translate(48.5 15.0) rotate(1.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.39"/>
+<use xlink:href="#b" transform="translate(52.2 14.2) rotate(2.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.41"/>
+<use xlink:href="#b" transform="translate(55.9 13.4) rotate(3.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.43"/>
+<use xlink:href="#b" transform="translate(59.5 12.5) rotate(4.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.45"/>
+<use xlink:href="#b" transform="translate(63.2 11.7) rotate(5.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.47"/>
+<use xlink:href="#b" transform="translate(66.9 10.9) rotate(6.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.50"/>
+<use xlink:href="#b" transform="translate(70.6 10.1) rotate(7.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.52"/>
+<use xlink:href="#b" transform="translate(74.3 9.3) rotate(8.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.54"/>
+<use xlink:href="#b" transform="translate(78.0 8.5) rotate(9.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.56"/>
+<use xlink:href="#b" transform="translate(81.6 7.6) rotate(10.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.59"/>
+<use xlink:href="#b" transform="translate(85.3 6.8) rotate(11.0 108 125)" stroke="#8fb4c4" stroke-width=".86" opacity="0.61"/>
+<use xlink:href="#b" transform="translate(89.0 6.0) rotate(12.0 108 125)" stroke="#d1e7ee" stroke-width="1.25" opacity=".96"/>
+<circle cx="285" cy="244" r="12.5" fill="#a0c9d8"/>
+</svg>

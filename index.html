@@ -12,7 +12,7 @@
   gtag('js', new Date());
 </script>
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="HFbgjRoaM8sPnIl1dUjlnxPXPxREBbViWV1rGYd2Ae0" />
 <meta name="naver-site-verification" content="10e692d8e557e51b132dcc51b64c1a544bf8cffa" />
 <title>B.Side — 차준영</title>
@@ -356,10 +356,10 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
 @media(prefers-reduced-motion:reduce){.music-layer__button{transition:none}}
 @media print{#bsideAudio{display:none}}
 </style>
-<link rel="stylesheet" href="assets/navigation.css">
+<link rel="stylesheet" href="assets/navigation.css?v=20270101">
 <link rel="stylesheet" href="assets/music-albums.css">
-<link rel="stylesheet" href="assets/music-compact.css">
-<link rel="stylesheet" href="assets/editorial.css">
+<link rel="stylesheet" href="assets/music-compact.css?v=20270101">
+<link rel="stylesheet" href="assets/editorial.css?v=20270101">
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -370,6 +370,7 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
   <button class="music-layer__button" id="musicStop" type="button" aria-label="정지" aria-controls="bsideAudio" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1"/></svg></button>
   <button class="music-layer__button" id="musicNext" type="button" aria-label="다음 곡" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l11 7-11 7Z"/></svg></button>
   <a class="music-layer__title" id="musicNowTitle" href="#music" title="SIDE 음악 프로젝트 보기">그냥해</a>
+  <span class="music-position" id="musicPosition" aria-hidden="true">00:00</span>
   <span class="sr-only" id="musicLive" role="status" aria-live="polite" aria-atomic="true">음악이 꺼져 있습니다.</span>
 </div>
 </div></header>
@@ -383,8 +384,8 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
       <div class="home-signature"><a class="home-signature__name" href="#profile">차준영 / Junyoung Cha</a><p class="home-signature__role">Context Weaver</p><p class="home-description">실행하고, 가르치고, 결과물로 증명합니다.</p></div>
     </div>
     <nav class="doors" aria-label="B.Side의 두 영역">
-      <a class="door door-base" href="#base"><span class="door-index">Depth / 깊게 쌓아온 것들</span><strong class="door-title">Base.</strong><p class="door-description">프로필과 전문성</p><span class="door-label">살펴보기</span></a>
-      <a class="door door-side" href="#side"><span class="door-index">Width / 넓게 탐색하는 것들</span><strong class="door-title">Side.</strong><p class="door-description">프로젝트와 경험</p><span class="door-label">살펴보기</span></a>
+      <a class="door door-base" href="#base"><span class="door-index">Depth / 깊게 쌓아온 것들</span><strong class="door-title">Base.</strong><p class="door-description">프로필과 전문성</p><span class="door-label">이력 보기</span></a>
+      <a class="door door-side" href="#side"><span class="door-index">Width / 넓게 탐색하는 것들</span><strong class="door-title">Side.</strong><p class="door-description">프로젝트와 경험</p><span class="door-label">작업 보기</span></a>
     </nav>
     <section class="home-projects" aria-labelledby="homeProjectsHeading">
       <h2 class="home-projects__heading" id="homeProjectsHeading">실험과 결과</h2>
@@ -985,7 +986,12 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
       const page=document.getElementById(current);
       const target=route.target&&route.target.closest('[data-page]')===page?route.target:null;
       if(!initial&&(changed||pageIds.has(route.id)||(aliases[route.id]&&!target))){window.scrollTo({top:0,behavior:'instant'});page.querySelector('.page-heading').focus({preventScroll:true})}
-      if(target&&target!==page){target.scrollIntoView({block:'start',behavior:initial||changed||reduceMotion.matches?'instant':'smooth'})}
+      if(target&&target!==page){
+        if(!initial && !target.matches('[aria-hidden="true"]')){
+          if(!target.hasAttribute('tabindex') && target.tabIndex < 0)target.setAttribute('tabindex','-1');
+          target.focus({preventScroll:true});
+        }
+        target.scrollIntoView({block:'start',behavior:initial||changed||reduceMotion.matches?'instant':'smooth'})}
       else if(initial)window.scrollTo({top:0,behavior:'instant'});
       updateToc();
     });
@@ -1014,9 +1020,23 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
   const intro=document.getElementById('intro');
   let seen=false;try{seen=sessionStorage.getItem('bside-entrance-v2')==='1'}catch{}
   function finishIntro(){intro.classList.remove('is-playing');intro.setAttribute('aria-hidden','true');intro.inert=true;try{sessionStorage.setItem('bside-entrance-v2','1')}catch{}}
-  if(!seen&&current==='home'&&!reduceMotion.matches){intro.classList.add('is-playing');intro.setAttribute('aria-hidden','false');setTimeout(finishIntro,3200)}else finishIntro();
+  if(!seen&&current==='home'&&!reduceMotion.matches){intro.classList.add('is-playing');intro.setAttribute('aria-hidden','false');setTimeout(finishIntro,1800)}else finishIntro();
   document.getElementById('introSkip').addEventListener('click',finishIntro);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')finishIntro()});
+  intro.addEventListener('animationend',e=>{if(e.target===intro)finishIntro()});
+  document.addEventListener('keydown',e=>{
+    if((e.key==='Escape'||e.key==='Tab')&&intro.classList.contains('is-playing'))finishIntro();
+    if(e.key==='Escape'){
+      const contents=document.querySelector('.mobile-contents[open]');
+      if(contents){contents.open=false;contents.querySelector('summary').focus({preventScroll:true})}
+    }
+  });
+  function dismissContents(e){
+    const contents=document.querySelector('.mobile-contents[open]');
+    if(contents&&!contents.contains(e.target))contents.open=false;
+  }
+  document.addEventListener('pointerdown',dismissContents);
+  document.addEventListener('focusin',dismissContents);
+  window.addEventListener('hashchange',()=>{if(intro.classList.contains('is-playing'))finishIntro()});
   document.addEventListener('wheel',finishIntro,{passive:true,once:true});
   document.addEventListener('touchmove',finishIntro,{passive:true,once:true});
   const range=document.getElementById('fontTryRange');
@@ -1192,6 +1212,7 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
   const list=document.getElementById('musicTrackList');
   const count=document.getElementById('musicTrackCount');
   const live=document.getElementById('musicLive');
+  const position=document.getElementById('musicPosition');
   const header=document.getElementById('siteHeader');
   function measureHeader(){
     if(!header)return;
@@ -1219,8 +1240,20 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
   function playing(){return desired&&!audio.paused&&!audio.ended&&!audio.muted}
   function stamp(value){const seconds=Math.max(0,Math.floor(Number(value)||0));return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
   function announce(message){live.textContent=message}
+  function updateTime(){
+    if(!position)return;
+    const loaded=loadedId===current().id;
+    const elapsed=loaded ? audio.currentTime : 0;
+    const duration=loaded&&Number.isFinite(audio.duration) ? audio.duration : current().duration;
+    const progress=duration ? Math.min(1,elapsed/duration) : 0;
+    const display=failed?'재생 오류':stamp(elapsed)+' / '+stamp(duration);
+    if(position.textContent!==display)position.textContent=display;
+    bar.style.setProperty('--played',progress.toFixed(4));
+  }
   function render(){
-    const active=playing();title.textContent=current().title;
+    const active=playing();
+    if(title.textContent!==current().title)title.textContent=current().title;
+    updateTime();
     title.title=failed?'음악을 불러올 수 없습니다. 잠시 후 다시 재생해주세요.':current().title+' · 음악 프로젝트 보기';
     bar.dataset.state=failed?'error':loading?'loading':active?'playing':'off';
     toggle.setAttribute('aria-pressed',String(desired));toggle.setAttribute('aria-busy',String(loading));
@@ -1229,10 +1262,12 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
       const row=rows.get(track.id);if(!row)continue;
       const selected=track.id===current().id;
       row.button.classList.toggle('is-playing',selected&&active);
+      row.button.classList.toggle('is-selected',selected);
+      row.button.classList.toggle('is-error',selected&&failed);
       row.button.setAttribute('aria-pressed',String(selected&&active));
       row.button.setAttribute('aria-busy',String(selected&&loading));
       row.button.setAttribute('aria-label',track.title+(selected&&active?' 일시정지':' 재생')+' · 상단 플레이어');
-      row.action.textContent=selected&&loading?'불러오는 중':selected&&active?'재생 중':'재생 ▶';
+      row.action.textContent=selected&&failed?'다시 시도':selected&&loading?'준비 중':selected&&active?'재생 중':'재생';
     }
     measureHeader();
   }
@@ -1249,8 +1284,8 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
   async function start(id){
     const target=tracks.findIndex(track=>track.id===id);if(target<0)return;
     const attempt=++generation;index=target;desired=true;loading=true;failed=false;
-    if(loadedId!==current().id){audio.pause();audio.src=current().src;loadedId=current().id}
-    audio.muted=false;render();announce(current().title+'을 불러오고 있습니다.');
+    if(loadedId!==current().id||audio.error){audio.pause();audio.src=current().src;loadedId=current().id}
+    audio.muted=false;render();announce(current().title+' · 불러오는 중');
     try{
       await audio.play();
       if(attempt!==generation){if(!desired){audio.pause();audio.muted=true}return}
@@ -1286,7 +1321,7 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
     const duration=document.createElement('span');duration.className='music-track__duration';duration.textContent=Number.isFinite(Number(track.duration))&&Number(track.duration)>0?stamp(track.duration):'—:—';
     const action=document.createElement('span');action.className='music-track__action';action.textContent='재생 ▶';
     button.append(number,name,duration,action);
-    button.addEventListener('click',()=>{if(index===position&&desired&&!loading)pause();else start(track.id)});
+    button.addEventListener('click',()=>{if(index===position&&desired)pause();else start(track.id)});
     parent.appendChild(button);rows.set(track.id,{button,action});
   });
   if(count)count.textContent=tracks.length+' TRACKS';
@@ -1296,12 +1331,14 @@ blockquote.instagram-media a{font-size:.875rem;line-height:var(--lh-ui);text-dec
   previous.addEventListener('click',()=>choose(-1));next.addEventListener('click',()=>choose(1));
   audio.addEventListener('playing',()=>{if(!desired){audio.pause();audio.muted=true;return}loading=false;render()});
   audio.addEventListener('pause',()=>{if(desired&&!loading&&audio.paused&&!audio.ended){generation++;desired=false;audio.muted=true;announce('음악이 일시정지되었습니다.')}render()});
-  audio.addEventListener('error',fail);
+  audio.addEventListener('error',()=>{if(desired&&audio.error)fail()});
+  audio.addEventListener('timeupdate',updateTime);
+  audio.addEventListener('loadedmetadata',updateTime);
   audio.addEventListener('ended',()=>{if(!desired||!audio.ended)return;if(index<tracks.length-1)start(tracks[index+1].id);else if(catalog.loop===true)start(tracks[0].id);else pause(true)});
   render();
 })();
 </script>
-<script src="assets/music-compact.js"></script>
+<script src="assets/music-compact.js?v=20270101"></script>
 </body>
 </html>
 
